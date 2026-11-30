@@ -85,6 +85,19 @@ bool canMove(int dx, int dy){
             }
     return true;
 }
+void rotateBlock(){                 // xoay 90 do theo chieu kim dong ho
+    char old[4][4], tmp[4][4];
+    for (int i = 0; i < 4; i++)
+        for (int j = 0; j < 4; j++){
+            old[i][j] = blocks[b][i][j];
+            tmp[j][3-i] = blocks[b][i][j];
+        }
+    for (int i = 0; i < 4; i++)
+        for (int j = 0; j < 4; j++) blocks[b][i][j] = tmp[i][j];
+    if (!canMove(0,0))               // bi vuong tuong/khoi khac -> huy xoay
+        for (int i = 0; i < 4; i++)
+            for (int j = 0; j < 4; j++) blocks[b][i][j] = old[i][j];
+}
 void block2Board(){
     for (int i = 0; i < 4; i++ )
         for (int j = 0; j < 4; j++ )
@@ -122,8 +135,8 @@ void removeLine(){
                 board[1][j] = ' ';
 
             speed -= 50;
-            if (speed < 100) speed = 100;    
-            i++; 
+            if (speed < 100) speed = 100;
+            i++;
         }
     }
 }
@@ -132,6 +145,10 @@ void draw(){
 
     for (int i = 0 ; i < H ; i++, cout<<endl)
         for (int j = 0 ; j < W ; j++) cout<<board[i][j];
+}
+
+void gameOver(){
+    // TODO (Minh): xu ly thua cuoc
 }
 
 int main()
@@ -146,6 +163,7 @@ int main()
             if (c == 'a' && canMove(-1,0)) x--;
             if (c == 'd' && canMove( 1,0)) x++;
             if (c == 'x' && canMove( 0,1)) y++;
+            if (c == 'w') rotateBlock();
             if (c == 'q') break;
         }
         if (canMove(0,1)) y++;
@@ -153,6 +171,7 @@ int main()
             block2Board();
             removeLine();
             x = 5; y = 0; b = rand()%7;
+            if (!canMove(0,0)) gameOver();
         }
         block2Board();
         draw();
