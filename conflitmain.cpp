@@ -1,5 +1,7 @@
 #include <iostream>
 #include <conio.h>
+#include <cstdlib>
+#include <ctime>
 
 using namespace std;
 #define H 20
@@ -7,6 +9,7 @@ using namespace std;
 char board[H][W] = {};
 
 int x, y, b;
+int score = 0, lines = 0, level = 1;
 int speed = 500;
 char blocks[][4][4] ={
         {{' ','I',' ',' '},
@@ -105,11 +108,11 @@ void initBoard(){
 }
 void gameOver(){
     system("cls");
-    cout << "GAME OVER" << endl;
-    // TODO (Minh): xu ly logic khi thua
-    // TODO (Ngoc): thiet ke giao dien GAME OVER
+    cout << "GAME OVER - Score: " << score << "  Lines: " << lines << endl;
+    getch();
 }
 void removeLine(){
+    int cleared = 0;
     for (int i = H-2; i >= 1; i--){
         bool full = true;
         for (int j = 1; j < W-1; j++){
@@ -127,10 +130,17 @@ void removeLine(){
             for (int j = 1; j < W-1; j++)
                 board[1][j] = ' ';
 
-            speed -= 50;
-            if (speed < 100) speed = 100;
+            cleared++;
             i++;
         }
+    }
+    if (cleared > 0){
+        static const int pts[] = {0, 100, 300, 500, 800};
+        score += pts[cleared] * level;
+        lines += cleared;
+        level = lines / 10 + 1;
+        speed = 500 - (level - 1) * 40;
+        if (speed < 100) speed = 100;
     }
 }
 void draw(){
@@ -157,8 +167,13 @@ int main()
         if (canMove(0,1)) y++;
         else{
             block2Board();
+            score += 10;
             removeLine();
             x = 5; y = 0; b = rand()%7;
+            if (!canMove(0,0)){      // khoi moi khong con cho => thua
+                gameOver();
+                break;
+            }
         }
         block2Board();
         draw();
