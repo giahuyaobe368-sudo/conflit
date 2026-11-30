@@ -1,5 +1,6 @@
 #include <iostream>
 #include <conio.h>
+#include <iomanip>
 
 using namespace std;
 #define H 20
@@ -8,6 +9,7 @@ char board[H][W] = {};
 
 int x, y, b;
 int speed = 500;
+int score = 0, lines = 0;   // hien thi o khung ben phai (Minh se tinh)
 char blocks[][4][4] ={
         {{' ','I',' ',' '},
          {' ','I',' ',' '},
@@ -133,26 +135,58 @@ void removeLine(){
         }
     }
 }
+void drawPanel(int i){
+    switch (i){
+        case 8:  cout << "   +---------------+"; break;
+        case 9:  cout << "   | SCORE: " << left << setw(7) << score << "|"; break;
+        case 10: cout << "   | LINES: " << left << setw(7) << lines << "|"; break;
+        case 11: cout << "   +---------------+"; break;
+        case 13: cout << "          +---+"; break;
+        case 14: cout << "          | ^ |  XOAY"; break;
+        case 15: cout << "      +---+---+---+"; break;
+        case 16: cout << "      | < | v | > |"; break;
+        case 17: cout << "      +---+---+---+  MUI TEN"; break;
+        case 18: cout << "   [P] Pause   [Q] Quit"; break;
+    }
+}
+void pauseGame(){
+    cout << "  ** PAUSED - nhan P de tiep tuc **";
+    while (true){
+        int c = getch();
+        if (c == 'p' || c == 'P') break;
+    }
+    cout << "\r                                      ";
+}
 void draw(){
     system("cls");
 
-    for (int i = 0 ; i < H ; i++, cout<<endl)
+    for (int i = 0 ; i < H ; i++){
         for (int j = 0 ; j < W ; j++) cout<<board[i][j];
+        drawPanel(i);
+        cout << endl;
+    }
 }
 
 int main()
 {
+    system("title TETRIS");
+    system("mode con cols=56 lines=24");
     srand(time(0));
     x = 5; y = 0; b = rand()%7;
     initBoard();
     while (1){
         boardDelBlock();
         if (kbhit()){
-            char c = getch();
-            if (c == 'a' && canMove(-1,0)) x--;
-            if (c == 'd' && canMove( 1,0)) x++;
-            if (c == 'x' && canMove( 0,1)) y++;
-            if (c == 'q') break;
+            int c = getch();
+            if (c == 224 || c == 0){          // phim mui ten
+                c = getch();
+                if (c == 75 && canMove(-1,0)) x--;   // trai
+                if (c == 77 && canMove( 1,0)) x++;   // phai
+                if (c == 80 && canMove( 0,1)) y++;   // xuong nhanh
+                // c == 72 (len) : xoay khoi -> cho ham xoay cua Huy
+            }
+            if (c == 'p' || c == 'P') pauseGame();
+            if (c == 'q' || c == 'Q') break;
         }
         if (canMove(0,1)) y++;
         else{
