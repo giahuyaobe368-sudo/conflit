@@ -1,5 +1,6 @@
 #include <iostream>
 #include <conio.h>
+#include <cstring>
 
 using namespace std;
 #define H 20
@@ -9,42 +10,6 @@ char board[H][W] = {};
 int x, y, b;
 int speed = 500;
 char blocks[][4][4] ={
-        {{' ','I',' ',' '},
-         {' ','I',' ',' '},
-         {' ','I',' ',' '},
-         {' ','I',' ',' '}},
-        {{' ','I',' ',' '},
-         {' ','I',' ',' '},
-         {' ','I',' ',' '},
-         {' ','I',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','O','O',' '},
-         {' ','O','O',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','O','O',' '},
-         {' ','O','O',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','O','O',' '},
-         {' ','O','O',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','O','O',' '},
-         {' ','O','O',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','O','O',' '},
-         {' ','O','O',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','O','O',' '},
-         {' ','O','O',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','O','O',' '},
-         {' ','O','O',' '},
-         {' ',' ',' ',' '}},
         {{' ',' ',' ',' '},
          {'I','I','I','I'},
          {' ',' ',' ',' '},
@@ -85,19 +50,6 @@ bool canMove(int dx, int dy){
             }
     return true;
 }
-void rotateBlock(){                 // xoay 90 do theo chieu kim dong ho
-    char old[4][4], tmp[4][4];
-    for (int i = 0; i < 4; i++)
-        for (int j = 0; j < 4; j++){
-            old[i][j] = blocks[b][i][j];
-            tmp[j][3-i] = blocks[b][i][j];
-        }
-    for (int i = 0; i < 4; i++)
-        for (int j = 0; j < 4; j++) blocks[b][i][j] = tmp[i][j];
-    if (!canMove(0,0))               // bi vuong tuong/khoi khac -> huy xoay
-        for (int i = 0; i < 4; i++)
-            for (int j = 0; j < 4; j++) blocks[b][i][j] = old[i][j];
-}
 void block2Board(){
     for (int i = 0; i < 4; i++ )
         for (int j = 0; j < 4; j++ )
@@ -115,6 +67,19 @@ void initBoard(){
         for (int j = 0 ; j < W ; j++)
             if (i == 0 || i == H-1 || j ==0 || j == W-1) board[i][j] = '#';
             else board[i][j] = ' ';
+}
+void gameOver(){
+    system("cls");
+    cout << "GAME OVER" << endl;
+    // TODO (Minh): xu ly logic khi thua
+    // TODO (Ngoc): thiet ke giao dien GAME OVER
+}
+void rotateBlock(){
+    char old[4][4];
+    memcpy(old, blocks[b], sizeof old);
+    for (int i = 0; i < 4; i++)
+        for (int j = 0; j < 4; j++) blocks[b][j][3-i] = old[i][j];   // xoay 90 do thuan chieu kim dong ho
+    if (!canMove(0,0)) memcpy(blocks[b], old, sizeof old);          // dung tuong / khoi khac thi hoan lai
 }
 void removeLine(){
     for (int i = H-2; i >= 1; i--){
@@ -147,10 +112,6 @@ void draw(){
         for (int j = 0 ; j < W ; j++) cout<<board[i][j];
 }
 
-void gameOver(){
-    // TODO (Minh): xu ly thua cuoc
-}
-
 int main()
 {
     srand(time(0));
@@ -162,7 +123,7 @@ int main()
             char c = getch();
             if (c == 'a' && canMove(-1,0)) x--;
             if (c == 'd' && canMove( 1,0)) x++;
-            if (c == 'x' && canMove( 0,1)) y++;
+            if (c == 's' && canMove( 0,1)) y++;
             if (c == 'w') rotateBlock();
             if (c == 'q') break;
         }
@@ -171,7 +132,6 @@ int main()
             block2Board();
             removeLine();
             x = 5; y = 0; b = rand()%7;
-            if (!canMove(0,0)) gameOver();
         }
         block2Board();
         draw();
