@@ -7,7 +7,7 @@ using namespace std;
 char board[H][W] = {};
 
 int x, y, b;
-int speed = 500;
+int speed = 500, score = 0, lines = 0;
 char blocks[][4][4] ={
         {{' ','I',' ',' '},
          {' ','I',' ',' '},
@@ -121,9 +121,11 @@ void removeLine(){
             for (int j = 1; j < W-1; j++)
                 board[1][j] = ' ';
 
-            speed -= 50;
-            if (speed < 100) speed = 100;    
-            i++; 
+            lines++;
+            score += 100;
+            speed = 500 - (lines / 5) * 50;   // cu 5 dong tang toc 1 lan
+            if (speed < 100) speed = 100;
+            i++;
         }
     }
 }
@@ -132,6 +134,7 @@ void draw(){
 
     for (int i = 0 ; i < H ; i++, cout<<endl)
         for (int j = 0 ; j < W ; j++) cout<<board[i][j];
+    cout << "Score: " << score << "  Lines: " << lines << endl;
 }
 
 int main()
@@ -147,10 +150,12 @@ int main()
             if (c == 'd' && canMove( 1,0)) x++;
             if (c == 'x' && canMove( 0,1)) y++;
             if (c == 'q') break;
+            if (c == 'p') { while (getch() != 'p'); }   // pause
         }
         if (canMove(0,1)) y++;
         else{
             block2Board();
+            score += 10;
             removeLine();
             x = 5; y = 0; b = rand()%7;
         }
