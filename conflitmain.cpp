@@ -1,6 +1,5 @@
 #include <iostream>
 #include <conio.h>
-#include <cstring>
 
 using namespace std;
 #define H 20
@@ -10,6 +9,42 @@ char board[H][W] = {};
 int x, y, b;
 int speed = 500;
 char blocks[][4][4] ={
+        {{' ','I',' ',' '},
+         {' ','I',' ',' '},
+         {' ','I',' ',' '},
+         {' ','I',' ',' '}},
+        {{' ','I',' ',' '},
+         {' ','I',' ',' '},
+         {' ','I',' ',' '},
+         {' ','I',' ',' '}},
+        {{' ',' ',' ',' '},
+         {' ','O','O',' '},
+         {' ','O','O',' '},
+         {' ',' ',' ',' '}},
+        {{' ',' ',' ',' '},
+         {' ','O','O',' '},
+         {' ','O','O',' '},
+         {' ',' ',' ',' '}},
+        {{' ',' ',' ',' '},
+         {' ','O','O',' '},
+         {' ','O','O',' '},
+         {' ',' ',' ',' '}},
+        {{' ',' ',' ',' '},
+         {' ','O','O',' '},
+         {' ','O','O',' '},
+         {' ',' ',' ',' '}},
+        {{' ',' ',' ',' '},
+         {' ','O','O',' '},
+         {' ','O','O',' '},
+         {' ',' ',' ',' '}},
+        {{' ',' ',' ',' '},
+         {' ','O','O',' '},
+         {' ','O','O',' '},
+         {' ',' ',' ',' '}},
+        {{' ',' ',' ',' '},
+         {' ','O','O',' '},
+         {' ','O','O',' '},
+         {' ',' ',' ',' '}},
         {{' ',' ',' ',' '},
          {'I','I','I','I'},
          {' ',' ',' ',' '},
@@ -74,13 +109,6 @@ void gameOver(){
     // TODO (Minh): xu ly logic khi thua
     // TODO (Ngoc): thiet ke giao dien GAME OVER
 }
-void rotateBlock(){
-    char old[4][4];
-    memcpy(old, blocks[b], sizeof old);
-    for (int i = 0; i < 4; i++)
-        for (int j = 0; j < 4; j++) blocks[b][j][3-i] = old[i][j];   // xoay 90 do thuan chieu kim dong ho
-    if (!canMove(0,0)) memcpy(blocks[b], old, sizeof old);          // dung tuong / khoi khac thi hoan lai
-}
 void removeLine(){
     for (int i = H-2; i >= 1; i--){
         bool full = true;
@@ -123,8 +151,7 @@ int main()
             char c = getch();
             if (c == 'a' && canMove(-1,0)) x--;
             if (c == 'd' && canMove( 1,0)) x++;
-            if (c == 's' && canMove( 0,1)) y++;
-            if (c == 'w') rotateBlock();
+            if (c == 'x' && canMove( 0,1)) y++;
             if (c == 'q') break;
         }
         if (canMove(0,1)) y++;
